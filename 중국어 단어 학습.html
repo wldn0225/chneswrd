@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중국어 단어 학습</title>
+<meta name="claude:search" content="중국어 1~4과 단어를 한자·한어병음·성조로 외우는 클래스카드 스타일 학습 앱입니다. 카드 뒤집기, 한어병음 고르기, 성조 그림 맞추기 세 가지 방식이 있습니다. 차분한 종이 느낌의 디자인입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#1b1f2a;--sub:#6b7488;--acc:#3b5bdb;--ok:#1f9d55;--no:#e03131;--line:#d9dfec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--card:#1a1f2c;--ink:#eef1f7;--sub:#8b93a7;--acc:#8da2ff;--ok:#4ade80;--no:#ff6b6b;--line:#2b3245}}
+:root[data-theme="dark"]{--bg:#11141b;--card:#1a1f2c;--ink:#eef1f7;--sub:#8b93a7;--acc:#8da2ff;--ok:#4ade80;--no:#ff6b6b;--line:#2b3245}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif}
+#app{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;margin:8px 0 4px}.s{color:var(--sub);font-size:.9rem;margin:6px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 18px;font:inherit;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.modes{display:grid;gap:12px;margin-top:16px}
+.m{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px;font:inherit;cursor:pointer}
+.m b{font-size:1.1rem}.m span{color:var(--sub);font-size:.85rem}
+.hd{display:flex;align-items:center;justify-content:space-between;color:var(--sub)}
+.back{background:none;border:0;font-size:1.4rem;color:var(--ink);cursor:pointer;padding:4px 8px}
+.bar{height:5px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.hz{font-family:'Noto Serif SC','Songti SC',serif;font-size:clamp(3rem,16vw,5.5rem);text-align:center;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:20px}
+.card .rv{display:none}.card.f .rv{display:block}.card.f small{display:none}
+.card small{color:var(--sub);display:block}
+.py{font-size:2rem;font-weight:600;color:var(--acc)}.ko{font-size:1.3rem;margin-top:10px}
+.ko2{text-align:center;color:var(--sub);margin:6px 0 14px}
+.row{display:flex;gap:10px;margin-top:16px}
+.b{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:15px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px;width:100%}
+.b.p{background:var(--acc);color:#fff;border-color:var(--acc)}.b:disabled{opacity:.4}
+.opts{display:grid;gap:10px;margin-top:10px}
+.op{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:16px;font:inherit;font-size:1.25rem;cursor:pointer}
+.op.ok::before{content:'✓ '}.op.no::before{content:'✕ '}.op.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.op.no{background:var(--no);color:#fff;border-color:var(--no)}
+.syls{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:8px 0 18px}
+.syl{display:flex;font-size:2.2rem;font-weight:600;align-items:flex-end}
+.lt{padding-top:34px}.vw{display:inline-flex;flex-direction:column;align-items:center}
+.slot{width:30px;height:30px;margin-bottom:4px;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--acc);cursor:pointer}
+.slot.act{border-color:var(--acc)}.slot.ok{border:2px solid var(--ok);color:var(--ok);background:rgba(31,157,85,.18)}.slot.no{border:2px solid var(--no);color:var(--no);background:rgba(224,49,49,.18)}
+.pal{display:flex;gap:8px;justify-content:center}
+.tb{flex:1;max-width:84px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 0;cursor:pointer;display:flex;justify-content:center}
+.ans{text-align:center;font-size:1.6rem;color:var(--acc);font-weight:600}
+.res{text-align:center;margin-top:40px}.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mc{display:flex;flex-direction:column;gap:10px}.mt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 6px;font:inherit;font-size:1.2rem;cursor:pointer;min-height:64px}.mt.hzt{font-family:'Noto Serif SC',serif;font-size:1.7rem}.mt small{display:block;font-size:.8rem;margin-top:2px;opacity:.85}.mt.sel{border-color:var(--acc);background:rgba(59,91,219,.14)}.mt.ok{background:rgba(31,157,85,.18);border-color:var(--ok)}.mt.no{background:rgba(224,49,49,.18);border-color:var(--no)}.res b{font-size:2.4rem;color:var(--acc)}
+</style></head><body><div id="app"></div>
+<script>
+const D={1:`마시다|喝|hē
+차(tea)|茶|chá
+펜|笔|bǐ
+크다|大|dà
+일|一|yī
+이|二|èr
+삼|三|sān
+사|四|sì
+오|五|wǔ
+육|六|liù
+칠|七|qī
+팔|八|bā
+구|九|jiǔ
+십|十|shí
+안녕하다/좋다|好|hǎo
+~들|们|men
+잘가|再见|zài jiàn
+내일|明天|míng tiān
+만나다/보다|见|jiàn
+여러분/모두|大家|dà jiā
+선생님|老师|lǎo shī
+아침|早上|zǎo shang
+저녁|晚上|wǎn shang
+~입니까|吗|ma
+나|我|wǒ
+너|你|nǐ
+그|他|tā
+그녀|她|tā
+당신(존칭)|您|nín
+고맙다|谢谢|xiè xie
+~하지않다/아니다|不|bù
+예의를 차리다|客气|kè qi
+미안하다|对不起|duì bu qǐ
+관계없다/괜찮다|没关系|méi guān xi
+가다|去|qù
+미안하다(불편)|不好意思|bù hǎo yì si
+괜찮다|没事|méi shì
+감사하다|谢|xiè
+학우/동창|同学|tóng xué`,
+2:`~이다/그렇다|是|shì
+어느|哪|nǎ
+나라|国|guó
+사람|人|rén
+한국|韩国|Hán guó
+~도/또한|也|yě
+중국|中国|Zhōng guó
+미국|美国|Měi guó
+이탈리아|意大利|Yì dà lì
+멕시코|墨西哥|Mò xī gē
+캐나다|加拿大|Jiā ná dà
+학생|学生|xué sheng
+~라고부르다|叫|jiào
+무슨/무엇|什么|shén me
+이름|名字|míng zi
+~는요|呢|ne
+알다|认识|rèn shi
+아주/매우|很|hěn
+기쁘다|高兴|gāo xìng
+이/이것|这|zhè
+저/저것|那|nà
+배고프다|饿|è
+피곤하다|累|lèi
+행복하다|幸福|xìng fú
+놀라다|吓|xià
+즐겁다|开心|kāi xīn
+슬프다|伤心|shāng xīn
+화나다|生气|shēng qì
+일본|日本|Rì běn
+영국|英国|Yīng guó
+스페인|西班牙|Xī bān yá
+바쁘다|忙|máng
+긴장하다|紧张|jǐn zhāng
+대단하다|厉害|lì hai`,
+3:`누구|谁|shéi
+얼마나|多|duō
+(나이가)많다|大|dà
+살/세|岁|suì
+아빠|爸爸|bà ba
+엄마|妈妈|mā ma
+형/오빠|哥哥|gē ge
+누나/언니|姐姐|jiě jie
+남동생|弟弟|dì di
+여동생|妹妹|mèi mei
+할아버지|爷爷|yé ye
+할머니|奶奶|nǎi nai
+책가방|书包|shū bāo
+컴퓨터|电脑|diàn nǎo
+텔레비전|电视|diàn shì
+전화|电话|diàn huà
+영화|电影|diàn yǐng
+보다|看|kàn
+몇|几|jǐ
+있다|有|yǒu
+없다|没有|méi yǒu
+명/개|个|gè
+~에 다니다|上|shàng
+초등학교|小学|xiǎo xué
+학년|年级|nián jí
+좋아하다|喜欢|xǐ huan
+~의|的|de
+정말|真|zhēn
+귀엽다|可爱|kě ài
+모자|帽子|mào zi
+우산|雨伞|yǔ sǎn
+자전거|自行车|zì xíng chē
+중학교|初中|chū zhōng
+고등학교|高中|gāo zhōng
+친구|朋友|péng you
+집|家|jiā
+방|房间|fáng jiān
+예쁘다|漂亮|piào liang
+친절하다|热情|rè qíng
+똑똑하다|聪明|cōng ming`,
+4:`일요일|星期天|xīng qī tiān
+월요일|星期一|xīng qī yī
+화요일|星期二|xīng qī èr
+수요일|星期三|xīng qī sān
+목요일|星期四|xīng qī sì
+금요일|星期五|xīng qī wǔ
+토요일|星期六|xīng qī liù
+그저께|前天|qián tiān
+어제|昨天|zuó tiān
+오늘|今天|jīn tiān
+모레|后天|hòu tiān
+지난주|上星期|shàng xīng qī
+이번주|这星期|zhè xīng qī
+다음주|下星期|xià xīng qī
+재작년|前年|qián nián
+작년|去年|qù nián
+올해|今年|jīn nián
+내년|明年|míng nián
+내후년|后年|hòu nián
+월|月|yuè
+일|号|hào
+요일/주|星期|xīng qī
+시험을 보다|考|kǎo
+중국어|汉语|Hàn yǔ
+다음|下|xià
+지난|上|shàng
+힘을내다|加油|jiā yóu
+어린이날|儿童节|Ér tóng jié
+콘서트|演唱会|yǎn chàng huì
+생일|生日|shēng rì
+장수면|长寿面|cháng shòu miàn
+시|点|diǎn
+시작하다|开始|kāi shǐ
+분|分|fēn
+그러면|那|nà
+둘|两|liǎng
+반|半|bàn
+~하자|吧|ba
+듣다|听|tīng
+~의것|的|de
+오전|上午|shàng wǔ
+오후|下午|xià wǔ
+음악|音乐|yīn yuè
+출발하다|出发|chū fā
+15분(단위)|刻|kè
+함께|一起|yì qǐ
+먹다|吃|chī
+밥|饭|fàn
+점심|午饭|wǔ fàn
+모자라다|差|chà
+노동절|劳动节|Láo dòng jié
+스승의날|教师节|Jiào shī jié
+성탄절|圣诞节|Shèng dàn jié
+등교하다|上学|shàng xué
+저녁밥|晚饭|wǎn fàn
+자다|睡觉|shuì jiào
+세안하다|洗脸|xǐ liǎn
+이를닦다|刷牙|shuā yá
+귀가하다|回家|huí jiā`};
+const W=[];for(const l in D)D[l].trim().split('\n').forEach(r=>{const[k,h,p]=r.split('|');W.push({l:+l,k,h,p})});
+const $=s=>document.querySelector(s),app=$('#app');
+let sel=new Set([1,2,3,4]),Q=[],i=0,wrong=[],mode='',st={};
+const sh=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+const disp=p=>p.replace(/ /g,''),pool=()=>W.filter(w=>sel.has(w.l)),V='aeiouüAEIOUÜ';
+function parse(s){const n=s.normalize('NFD');let t=5;const m=n.match(/[\u0300\u0301\u0304\u030c]/);if(m)t={'\u0304':1,'\u0301':2,'\u030c':3,'\u0300':4}[m[0]];const b=n.replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC'),l=b.toLowerCase();let v=l.search(/[ae]/);if(v<0){v=l.indexOf('ou');if(v<0)for(let c=0;c<l.length;c++)if(V.includes(l[c]))v=c}return{b,t,v}}
+function ic(t,s=26){const P={1:'M4 12H24',2:'M4 20L24 6',3:'M4 8L12 21L24 5',4:'M4 6L24 21'};return t==5?`<svg width="${s}" height="${s}" viewBox="0 0 28 28"><circle cx="14" cy="14" r="3.5" fill="currentColor"/></svg>`:`<svg width="${s}" height="${s}" viewBox="0 0 28 28"><path d="${P[t]}" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+function head(){return `<div class="hd"><button class="back" onclick="home()">←</button><span>${i+1} / ${Q.length}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>`}
+function home(){mode='';app.innerHTML=`<h1>중국어 단어</h1><p class="s">범위를 고르고 학습 방식을 선택하세요</p><div class="chips">${[1,2,3,4].map(l=>`<button class="chip ${sel.has(l)?'on':''}" onclick="tg(${l})">${l}과</button>`).join('')}</div><p class="s">${pool().length}개 단어</p><div class="modes"><button class="m" onclick="go('card')"><b>한자 외우기</b><span>카드를 뒤집어 한어병음과 뜻 확인</span></button><button class="m" onclick="go('pin')"><b>한어병음 맞추기</b><span>한자를 보고 알맞은 한어병음 고르기</span></button><button class="m" onclick="go('tone')"><b>성조 맞추기</b><span>모음 위 빈칸에 알맞은 성조 그림 넣기</span></button><button class="m" onclick="go('mtch')"><b>매치</b><span>한자와 한어병음을 짝지으면 뜻이 나와요</span></button></div>`}
+function tg(l){sel.has(l)?sel.size>1&&sel.delete(l):sel.add(l);home()}
+function go(m){mode=m;Q=sh(pool());i=0;wrong=[];show()}
+function show(){if(!mode)return;if(i>=Q.length)return done();({card,pin,tone,mtch})[mode]()}
+function nx(){i++;show()}
+function card(){const w=Q[i];app.innerHTML=head()+`<div class="card" onclick="this.classList.add('f');$('#rw').style.visibility='visible'"><div><div class="hz">${w.h}</div><small>탭하면 한어병음과 뜻이 나와요</small><div class="rv"><div class="py">${disp(w.p)}</div><div class="ko">${w.k}</div></div></div></div><div class="row" id="rw" style="visibility:hidden"><button class="b" onclick="ans(0)">몰라요</button><button class="b p" onclick="ans(1)">알아요</button></div>`}
+function ans(k){if(!k)wrong.push(Q[i]);nx()}
+const TM={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù',ü:'ǖǘǚǜ'},RP=[['zh','z'],['z','zh'],['ch','c'],['c','ch'],['sh','s'],['s','sh'],['ang','an'],['an','ang'],['eng','en'],['en','eng'],['ing','in'],['in','ing'],['ou','uo'],['ei','ai'],['ai','ei'],['ian','ia'],['iu','ui'],['ui','iu'],['x','s'],['j','z'],['l','n'],['n','l'],['d','t'],['t','d'],['b','p'],['p','b'],['g','k'],['k','g']];
+function build(b,t){const v=parse(b).v;if(t==5||v<0)return b;const c=b[v],l=c.toLowerCase(),m=TM[l]&&TM[l][t-1];if(!m)return b;return b.slice(0,v)+(c!==l?m.toUpperCase():m)+b.slice(v+1)}
+function near(p){const sy=p.split(' ').map(parse),out=new Set();let n=0;while(out.size<3&&n++<80){const j=Math.floor(Math.random()*sy.length),s=sy[j];let b=s.b,t=s.t;if(Math.random()<.5){let x;do x=1+Math.floor(Math.random()*5);while(x==t);t=x}else{const r=RP[Math.floor(Math.random()*RP.length)],k=b.toLowerCase().indexOf(r[0]);if(k<0)continue;const nb=b.slice(0,k)+(k==0&&b[0]!==b[0].toLowerCase()?r[1][0].toUpperCase()+r[1].slice(1):r[1])+b.slice(k+r[0].length);if(/ngg|nng/.test(nb.toLowerCase()))continue;b=nb}const a=p.split(' ');a[j]=build(b,t);const q=a.join(' ');if(q!==p)out.add(q)}const d=[...out];for(const x of sh(W)){if(d.length>=3)break;if(x.p!==p&&!d.includes(x.p))d.push(x.p)}return d}
+const lev=(a,b)=>{const m=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return m[a.length][b.length]},bas=p=>p.split(' ').map(x=>parse(x).b.toLowerCase()).join('');
+function near2(p){const o=[],add=q=>{if(q&&q!==p&&!o.includes(q))o.push(q)},b0=bas(p),n0=p.split(' ').length,sim=W.filter(x=>x.p!==p&&x.p.split(' ').length==n0).map(x=>({p:x.p,d:lev(bas(x.p),b0)})).sort((a,b)=>a.d-b.d).slice(0,8),sg=sim.filter(x=>x.d>0),mk=tone=>{const sy=p.split(' ').map(parse);for(let n=0;n<40;n++){const j=Math.floor(Math.random()*sy.length),s=sy[j];let b=s.b,t=s.t;if(tone){let x;do x=1+Math.floor(Math.random()*5);while(x==t);t=x}else{const r=RP[Math.floor(Math.random()*RP.length)],k=b.toLowerCase().indexOf(r[0]);if(k<0)continue;const nb=b.slice(0,k)+(k==0&&b[0]!==b[0].toLowerCase()?r[1][0].toUpperCase()+r[1].slice(1):r[1])+b.slice(k+r[0].length);if(/ngg|nng/.test(nb.toLowerCase()))continue;b=nb}const a=p.split(' ');a[j]=build(b,t);const q=a.join(' ');if(q!==p)return q}},ss=sh(sg.length?sg:sim);add(ss[0]&&ss[0].p);add(mk(0));if(Math.random()<.3)add(mk(1));else add(ss[1]&&ss[1].p);for(let n=0;n<20&&o.length<3;n++)add(mk(0));for(const x of ss){if(o.length>=3)break;add(x.p)}for(const x of sh(W)){if(o.length>=3)break;add(x.p)}return o.slice(0,3)}
+function pin(){const w=Q[i],d=near2(w.p);st={o:sh([w.p,...d]),done:0};app.innerHTML=head()+`<div class="hz">${w.h}</div><div class="opts">${st.o.map((p,j)=>`<button class="op" onclick="pk(${j})">${disp(p)}</button>`).join('')}</div><div id="fb"></div>`}
+function pk(j){if(st.done)return;st.done=1;const w=Q[i],bs=document.querySelectorAll('.op');bs.forEach((b,x)=>{if(st.o[x]===w.p)b.classList.add('ok')});if(st.o[j]!==w.p){bs[j].classList.add('no');wrong.push(w)}$('#fb').innerHTML=`<div class="ko2">${w.k}</div><button class="b p" onclick="nx()">다음</button>`}
+const K=(j,x)=>st.sl.findIndex(o=>o.j==j&&o.x==x),sc=k=>{if(!st.chk)return'';const o=st.sl[k];return st.pk[k]===o.e?(o.e?'ok':''):'no'};
+function tone(){const sy=Q[i].p.split(' ').map(parse),sl=[];sy.forEach((s,j)=>[...s.b].forEach((c,x)=>{if(V.includes(c))sl.push({j,x,e:x==s.v?s.t:null})}));st={sy,sl,pk:sl.map(()=>null),a:0,chk:0};drawT()}
+function drawT(){const w=Q[i];app.innerHTML=head()+`<div class="hz">${w.h}</div><div class="ko2">${w.k}</div><div class="syls">${st.sy.map((s,j)=>`<div class="syl">${[...s.b].map((c,x)=>V.includes(c)?`<span class="vw"><span class="slot ${st.a==K(j,x)&&!st.chk?'act':''} ${sc(K(j,x))}" onclick="act(${K(j,x)})">${st.pk[K(j,x)]?ic(st.pk[K(j,x)],22):''}</span>${c}</span>`:`<span class="lt">${c}</span>`).join('')}</div>`).join('')}</div>`+(st.chk?`<div class="ans">${disp(w.p)}</div><button class="b p" onclick="nx()">다음</button>`:`<div class="pal">${[1,2,3,4,5].map(t=>`<button class="tb" onclick="pt(${t})">${ic(t)}</button>`).join('')}<button class="tb" onclick="pt(0)">✕</button></div><button class="b p" onclick="chk()">확인</button>`)}
+function act(j){if(!st.chk){st.a=j;drawT()}}
+function mtch(){if(st.q!==Q)st={rem:[...Q],q:Q};const c=[],ps=new Set(),hs=new Set();st.rem=st.rem.filter(w=>{if(c.length<6&&!ps.has(w.p)&&!hs.has(w.h)){ps.add(w.p);hs.add(w.h);c.push(w);return false}return true});st.cur=c;st.d=new Set();st.sel=null;st.no=[];st.L=sh(c.map((_,k)=>k));st.R=sh(c.map((_,k)=>k));drawM()}
+function drawM(){const t=(s,k)=>{const w=st.cur[k],key=s+k,c=st.d.has(k)?'ok':st.no.includes(key)?'no':(st.sel&&st.sel.s+st.sel.k==key?'sel':'');return `<button class="mt ${s=='L'?'hzt':''} ${c}" onclick="mt('${s}',${k})">${s=='L'?w.h:disp(w.p)+(c=='ok'?`<small>${w.k}</small>`:'')}</button>`};app.innerHTML=head()+`<p class="ko2">한자와 한어병음을 짝지어 보세요</p><div class="mg"><div class="mc">${st.L.map(k=>t('L',k)).join('')}</div><div class="mc">${st.R.map(k=>t('R',k)).join('')}</div></div>`}
+function mt(s,k){if(st.d.has(k)||st.no.length)return;if(!st.sel||st.sel.s==s){st.sel={s,k};return drawM()}const a=st.sel;st.sel=null;if(a.k==k){st.d.add(k);i++;drawM();if(st.d.size==st.cur.length)setTimeout(show,900)}else{[st.cur[a.k],st.cur[k]].forEach(x=>{if(!wrong.includes(x))wrong.push(x)});st.no=[a.s+a.k,s+k];drawM();setTimeout(()=>{st.no=[];if(mode=='mtch')drawM()},500)}}
+function pt(t){if(st.chk)return;st.pk[st.a]=t||null;if(st.a<st.sl.length-1)st.a++;drawT()}
+function chk(){st.chk=1;if(st.sl.some((o,k)=>st.pk[k]!==o.e))wrong.push(Q[i]);drawT()}
+function done(){const r=Q.length-wrong.length;app.innerHTML=`<div class="res"><p class="s">완료!</p><b>${r} / ${Q.length}</b>${wrong.length?`<button class="b p" onclick="Q=sh(wrong);i=0;wrong=[];show()">틀린 ${wrong.length}개 다시 하기</button>`:''}<button class="b" onclick="home()">처음으로</button></div>`}
+home();
+</script></body></html>
